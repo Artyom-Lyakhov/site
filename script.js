@@ -24,9 +24,7 @@ themeToggle.addEventListener('click', () => {
 /* ===== Данные ===== */
 const DEFAULT_VIDEO = { title: 'Имя файла' };
 const audioTracks = [
-  { title: 'Название 1', artist: 'Артист 1' },
-  { title: 'Название 2', artist: 'Артист 2' },
-  { title: 'Название 3', artist: 'Артист 3' }
+  { title: 'Название 1', artist: 'Артист 1' }
 ];
 
 /* ===== Вкладки ===== */
