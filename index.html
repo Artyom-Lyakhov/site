@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Мультимедийное веб-приложение</title>
+<script>
+try { if (localStorage.getItem('media-theme') === 'purple') document.documentElement.setAttribute('data-theme', 'purple'); } catch(_){}
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm12 12l-9-6 9-6z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18l9-6-9-6z"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 2v2a8 8 0 0 1 0 16v2a10 10 0 0 0 0-20z"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l5 5M21 9l-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-fs" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></symbol>
+  <symbol id="i-pip" viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9zm5.5 11c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm-3-4c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9zM5 11.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S7.33 13 6.5 13 5 12.33 5 11.5zm6-4c0 .83-.67 1.5-1.5 1.5S8 8.33 8 7.5 8.67 6 9.5 6s1.5.67 1.5 1.5z"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo"><svg><use href="#i-music"/></svg></div>
+      <h1>Мультимедийное веб-приложение</h1>
+    </div>
+    <div class="topbar-right">
+      <nav class="tabs glass">
+        <button class="tab active" data-tab="video"><svg><use href="#i-video"/></svg> Видео</button>
+        <button class="tab" data-tab="audio"><svg><use href="#i-music"/></svg> Аудио</button>
+      </nav>
+      <button class="icon-btn theme-btn" id="themeToggle" title="Сменить тему"><svg><use href="#i-palette"/></svg></button>
+    </div>
+  </header>
+
+  <div class="dropzone glass" id="dropzone" tabindex="0">
+    <div class="dz-icon"><svg><use href="#i-upload"/></svg></div>
+    <div class="dz-text">
+      <strong>Перетащите видео или аудио сюда</strong>
+      <span>или нажмите, чтобы выбрать файлы (mp4, webm, mp3, wav, ogg, m4a…)</span>
+    </div>
+    <input type="file" id="fileInput" hidden multiple accept="video/*,audio/*">
+  </div>
+
+  <main>
+    <section class="panel active" id="panel-video">
+      <div class="player glass" id="videoPlayer">
+        <div class="stage" id="videoStage">
+          <video id="video" playsinline preload="metadata"></video>
+          <div class="video-label" id="videoLabel">—</div>
+        </div>
+        <div class="controls">
+          <div class="row"><input type="range" id="videoProgress" class="progress" min="0" max="100" step="0.1" value="0"></div>
+          <div class="row">
+            <button class="icon-btn primary" id="videoPlay" title="Плей / пауза"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+            <button class="icon-btn text-btn" id="videoBack" title="-10 секунд">−10</button>
+            <button class="icon-btn text-btn" id="videoFwd" title="+10 секунд">+10</button>
+            <span class="time"><span id="videoCur">0:00</span> / <span id="videoDur">0:00</span></span>
+            <span style="flex:1"></span>
+            <select class="speed" id="videoSpeed" title="Скорость">
+              <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+            </select>
+            <button class="icon-btn" id="videoMute" title="Без звука (M)"><svg viewBox="0 0 24 24"><use href="#i-volume"/></svg></button>
+            <input type="range" id="videoVolume" min="0" max="1" step="0.01" value="1" style="width:90px" title="Громкость">
+            <button class="icon-btn" id="videoPip" title="Картинка в картинке"><svg viewBox="0 0 24 24"><use href="#i-pip"/></svg></button>
+            <button class="icon-btn" id="videoFs" title="Полный экран (F)"><svg viewBox="0 0 24 24"><use href="#i-fs"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-audio">
+      <div class="audio-player glass">
+        <canvas id="viz"></canvas>
+        <div>
+          <div class="audio-title" id="audioTitle">—</div>
+          <div class="audio-artist" id="audioArtist">—</div>
+        </div>
+        <div class="row"><input type="range" id="audioProgress" class="progress" min="0" max="100" step="0.1" value="0"></div>
+        <div class="row">
+          <span class="time" id="audioCur">0:00</span>
+          <span style="flex:1"></span>
+          <span class="time" id="audioDur">0:00</span>
+        </div>
+        <div class="row" style="justify-content:center">
+          <button class="icon-btn" id="audioPrev" title="Предыдущий"><svg viewBox="0 0 24 24"><use href="#i-prev"/></svg></button>
+          <button class="icon-btn primary" id="audioPlay" title="Плей / пауза"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+          <button class="icon-btn" id="audioNext" title="Следующий"><svg viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
+          <button class="icon-btn" id="audioLoop" title="Зациклить трек (L)"><svg viewBox="0 0 24 24"><use href="#i-loop"/></svg></button>
+        </div>
+        <div class="row">
+          <button class="icon-btn" id="audioMute" title="Без звука (M)"><svg viewBox="0 0 24 24"><use href="#i-volume"/></svg></button>
+          <input type="range" id="audioVolume" min="0" max="1" step="0.01" value="1" style="flex:1" title="Громкость">
+          <select class="speed" id="audioSpeed" title="Скорость">
+            <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+          </select>
+        </div>
+        <div class="lyrics-box" id="lyricsBox"><div class="lyrics-state">Текст песни появится здесь</div></div>
+      </div>
+      <aside class="album-art glass" id="albumArt"></aside>
+    </section>
+  </main>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<script src="jsmediatags.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
